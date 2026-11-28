@@ -5,8 +5,7 @@ declare(strict_types=1);
  * Page controller and UI renderer for ?view=plugins/utimport.
  */
 final class UtImportPage {
-  private const RED_BADGE_STYLE = 'background-color:#f8d7da;color:#842029;padding:0 4px;border-radius:2px;font-weight:bold;';
-  private const YELLOW_BADGE_STYLE = 'background-color:#fff3cd;color:#856404;padding:0 4px;border-radius:2px;font-weight:bold;';
+  private const RED_BADGE_STYLE = 'background-color:#d32f2f;color:#ffffff;padding:0 4px;border-radius:2px;font-weight:bold;';
 
   public static function handle(): void {
     global $include_prefix;
@@ -376,18 +375,18 @@ final class UtImportPage {
 
   /** @param array{teams: int, games: int, finished: int}|null $compareUt */
   private static function renderStatsLine(int $teams, int $finished, int $games, ?array $compareUt = null): string {
-    $span = static function (int $val, string $label, ?int $utVal, string $mismatchStyle): string {
+    $span = static function (int $val, string $label, ?int $utVal): string {
       $mismatch = $utVal !== null && $val !== $utVal;
-      $styleAttr = $mismatch ? " style='$mismatchStyle'" : '';
+      $styleAttr = $mismatch ? " style='" . self::RED_BADGE_STYLE . "'" : '';
       return "<span title='" . self::e((string) _($label)) . "'$styleAttr>" . $val . "</span>";
     };
 
     return '<small>'
-      . $span($teams, 'Teams', $compareUt['teams'] ?? null, self::RED_BADGE_STYLE)
+      . $span($teams, 'Teams', $compareUt['teams'] ?? null)
       . ' | '
-      . $span($finished, 'Finished games', $compareUt['finished'] ?? null, self::YELLOW_BADGE_STYLE)
+      . $span($finished, 'Finished games', $compareUt['finished'] ?? null)
       . '/'
-      . $span($games, 'Total games', $compareUt['games'] ?? null, self::RED_BADGE_STYLE)
+      . $span($games, 'Total games', $compareUt['games'] ?? null)
       . '</small>';
   }
 
